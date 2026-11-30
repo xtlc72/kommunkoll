@@ -51,9 +51,79 @@ The key principle: **the model proposes, deterministic rules decide.** A determi
 | Skurup (latest full run) | 131 | 110 min, 100 % of quotes verified in the sources, no personal data in the report |
 | Ystad | 107 | replay of the full run |
 | Trelleborg | 74 | replay of the full run |
-| Sjöbo | in progress | first blind onboarding test |
+| Sjöbo | n/a | first blind onboarding test |
 
 The code base has an automated test suite of 532 tests.
+
+## Example output
+
+These are excerpts from a real run for the municipality of Skurup (Sweden, November 2026). Every finding carries a verbatim quote and a link to the public source document.
+
+**1. Noise protection in a detailed plan**
+
+- **Type:** `buller_immission` (noise)
+- **Priority:** high
+- **Location:** Skurup, southern part of the plan area
+- **Summary:** The plan requires noise protection of at least 3 metres in the southern part of the plan area, next to existing housing.
+- **Quote:** "Planförslaget reglerar även att bullerskydd (minst 3 meter) ska uppföras i planområdets södra del närmast befintlig bostadsfastighet." (The plan proposal also regulates that noise protection (at least 3 metres) is to be built in the southern part of the plan area, closest to the existing residential property.)
+- **Source:** [Skurup municipality, plan description for a detailed plan, adopted version, page 8](https://www.skurup.se/download/18.481b930c19ddcab3fe41499/1777548821852/KS%202019.1319%20DP%20kv.%20Karl%20och%20Olof,%20etapp%201%20Planbeskrivning%20Antagande.pdf)
+
+**2. Planned housing and hotel development**
+
+- **Type:** `detaljplan` (detailed development plan)
+- **Priority:** medium
+- **Location:** Skönabäck, Skurup
+- **Summary:** A detailed plan is being prepared for parts of the area, aiming at about 240 homes, a hotel with 190 rooms and a preschool.
+- **Quote:** "En detaljplan håller på att tas fram för delar av området. En del av detaljplanens syfte är att möjliggöra för cirka 240 bostäder i form av friliggande villor, parhus och radhus, hotell med 190 rum samt en förskola." (A detailed plan is being prepared for parts of the area. Part of the purpose of the plan is to enable about 240 homes in the form of detached houses, semi-detached houses and terraced houses, a hotel with 190 rooms and a preschool.)
+- **Source:** [Skurup municipality, housing supply programme 2024-2027 (consultation draft), page 49](https://www.skurup.se/download/18.7d107b68193955b9d972aaab/1734014140727/Bostadsf%C3%B6rs%C3%B6rjningsprogram%20f%C3%B6r%20Skurups%20kommun%202024-2027_Samr%C3%A5dshandling%20%28003%29.pdf)
+
+**3. Stormwater retention required by a plan**
+
+- **Type:** `va` (water and sewage, including stormwater)
+- **Priority:** medium
+- **Location:** Skurup, plan area
+- **Summary:** The plan sets a protective provision for facilities that delay stormwater, with a total volume of at least 200 m³ within the area.
+- **Quote:** "Detaljplanen säkerställer genom en skyddsbestämmelse (Anläggningar för fördröjning av dagvatten med en minsta total volym på 200 m³ ska finnas inom användningsområdet.)" (The detailed plan ensures through a protective provision (Facilities for delaying stormwater with a minimum total volume of 200 m³ must be located within the area of use.))
+- **Source:** [Skurup municipality, plan description for a detailed plan, adopted version, page 25](https://www.skurup.se/download/18.481b930c19ddcab3fe41499/1777548821852/KS%202019.1319%20DP%20kv.%20Karl%20och%20Olof,%20etapp%201%20Planbeskrivning%20Antagande.pdf)
+
+**4. Road project in a neighbouring municipality**
+
+- **Type:** `vag` (roads and cycle paths)
+- **Priority:** medium
+- **Location:** Svedala (neighbouring municipality), Tittentévägen, section Svedala-Tittenté
+- **Summary:** A new cycle route is planned along Tittentévägen (road 596) on the Svedala-Tittenté section.
+- **Quote:** "Nytt cykelstråk längs Tittentévägen (väg 596) planeras på delen Svedala-Tittenté." (A new cycle route along Tittentévägen (road 596) is planned on the Svedala-Tittenté section.)
+- **Source:** [Swedish Transport Administration (Trafikverket), road plan description E65 Svedala-Börringe, consultation version of 2023-06-14, page 100](https://bransch.trafikverket.se/contentassets/36d648949c434ee0a76181c355e959f4/gallande/0c070001_planbeskrivning.pdf)
+
+The quote is the evidence, the summary is only a label.
+
+**Stored record** (the structure behind finding 4; field names translated to English, summary in English):
+
+```json
+{
+  "type": "vag",
+  "priority": "medium",
+  "place": "Tittentévägen (väg 596), Svedala-Tittenté",
+  "status": "Samråd",
+  "summary": "A new cycle route is planned along Tittentévägen (road 596) on the Svedala-Tittenté section.",
+  "quote": "Nytt cykelstråk längs Tittentévägen (väg 596) planeras på delen Svedala-Tittenté.",
+  "source_url": "https://bransch.trafikverket.se/contentassets/36d648949c434ee0a76181c355e959f4/gallande/0c070001_planbeskrivning.pdf",
+  "page": 100,
+  "rule_fields": {
+    "municipality": "Svedala",
+    "plan_number": null,
+    "places": ["Svedala"],
+    "parcels": [],
+    "document_stage": "Samråd",
+    "document_stage_date": "2023-06-14",
+    "document_date": "2023-07-10",
+    "municipality_wide": false,
+    "no_location_reference": false
+  }
+}
+```
+
+The municipality, plan number, status and parcels are assigned or checked by rules, not by the model. In this run (Skurup, 131 findings in the report), every quote was checked as verbatim text of its source document.
 
 ## Challenges
 
